@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사이트 신고</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="불법/유해 정보, 개인정보, 저작권 침해 등 신고 접수 페이지" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-bar">
+      <div class="brand">
+        <h1 class="page-title">여기 몰까</h1>
+        <p class="page-subtitle">쇼핑몰 신고 · 조회 · 예방 플랫폼</p>
+      </div>
+      <nav class="header-actions" aria-label="사용자 계정">
+        <button type="button" class="link-btn" id="openLogin">로그인</button>
+        <button type="button" class="link-btn" id="openSignup">회원가입</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" role="main">
+    <section class="card hero" aria-labelledby="home-hero">
+      <h2 id="home-hero">신고 누적 현황 및 빠른 신고</h2>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="field">
+            <label for="preTargetUrl">신고할 쇼핑몰 링크</label>
+            <input id="preTargetUrl" type="url" inputmode="url" placeholder="https://example-shop.com/..." />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn primary" id="startReportBtn">신고하기</button>
+          </div>
+          <p class="hint">링크를 입력하면 아래 신고 폼으로 이동합니다.</p>
+        </div>
+        <div class="hero-right">
+          <h3 class="section-title">누적 신고 현황</h3>
+          <div id="reportBoard" class="report-board" aria-live="polite">
+            <p class="muted">아직 신고가 없습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tabs card" aria-label="유형 전환">
+      <div class="tablist" role="tablist" aria-orientation="horizontal">
+        <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-guest" id="tab-guest">비회원</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-member" id="tab-member">회원</button>
+      </div>
+      <div class="tabpanel active" role="tabpanel" id="panel-guest" aria-labelledby="tab-guest">
+        <ul class="features">
+          <li><span class="badge">조회</span> 사이트 사기 이력 조회 및 예방</li>
+          <li><span class="badge">안내</span> 경찰 신고 절차 안내</li>
+          <li><span class="badge">검증</span> 검증된 안전 쇼핑몰 목록 열람</li>
+        </ul>
+        <div class="login-box">
+          <p class="hint">더 많은 기능은 회원 로그인 후 이용할 수 있어요.</p>
+          <button type="button" class="btn kakao-login" id="kakaoLoginBtn" aria-label="카카오로 로그인">카카오로 로그인</button>
+        </div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-member" aria-labelledby="tab-member" hidden>
+        <div class="grid-2">
+          <div class="card soft">
+            <h3 class="section-title">부가적 신고 요소</h3>
+            <fieldset class="fieldset">
+              <legend class="sr-only">체크 항목</legend>
+              <label class="checkbox"><input type="checkbox" name="extra_fake_ads" /> 허위 광고</label>
+              <label class="checkbox"><input type="checkbox" name="extra_fake_reviews" /> 허위 리뷰 (댓글 알바)</label>
+              <label class="checkbox"><input type="checkbox" name="extra_hoarding" /> 사재기</label>
+              <label class="checkbox"><input type="checkbox" name="extra_legal_history" /> 과거 법적인 전적</label>
+              <label class="checkbox"><input type="checkbox" name="extra_other" /> 기타</label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+    <form class="report-form" action="#" method="post" enctype="multipart/form-data" novalidate hidden>
+      <section class="card" aria-labelledby="sec-incident">
+        <h2 id="sec-incident">신고 정보</h2>
+        <div class="field">
+          <label for="reportType">신고 유형</label>
+          <select id="reportType" name="reportType" required>
+            <option value="">선택하세요</option>
+            <option value="illegal">불법/유해 정보</option>
+            <option value="privacy">개인정보 침해</option>
+            <option value="copyright">저작권 침해</option>
+            <option value="fraud">사기/피싱</option>
+            <option value="other">기타</option>
+          </select>
+          <p class="hint">가장 가까운 유형을 선택해주세요.</p>
+        </div>
+        <div class="field">
+          <label for="targetUrl">대상 URL</label>
+          <input id="targetUrl" name="targetUrl" type="url" inputmode="url" placeholder="https://example.com/..." required />
+          <p class="hint">신고하려는 페이지의 정확한 주소를 입력해주세요.</p>
+        </div>
+        <div class="field">
+          <label for="title">신고 제목</label>
+          <input id="title" name="title" type="text" maxlength="120" placeholder="예: 개인정보가 무단으로 공개되었습니다" required />
+        </div>
+        <div class="field">
+          <label for="description">신고 내용</label>
+          <textarea id="description" name="description" rows="8" placeholder="상세 내용을 작성해주세요. 발생 일시, 경위, 증빙 등을 포함하면 확인에 도움이 됩니다." required></textarea>
+          <p class="hint">개인정보는 최소한으로 제공해주세요.</p>
+        </div>
+        <div class="field">
+          <label for="evidence">증빙 자료 첨부 (선택)</label>
+          <input id="evidence" name="evidence" type="file" accept=".png,.jpg,.jpeg,.pdf,.mp4,.mov,.avi" />
+          <p class="hint">허용 형식: PNG, JPG, PDF, 동영상(최대 50MB 권장)</p>
+        </div>
+      </section>
+      
+      <section class="card" aria-labelledby="sec-consent">
+        <h2 id="sec-consent">동의 및 확인</h2>
+        <fieldset class="fieldset">
+          <legend class="sr-only">동의 항목</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="isTrue" required />
+            기재한 내용은 사실이며 허위 신고가 아님에 동의합니다.
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="privacy" required />
+            수집·이용 목적(신고 처리)에 따른 개인정보 처리에 동의합니다.
+          </label>
+        </fieldset>
+        <div class="field">
+          <label for="captcha">자동 제출 방지</label>
+          <input id="captcha" name="captcha" type="text" inputmode="text" placeholder="아래 보안문자를 입력하세요" required />
+          <div class="captcha-box" id="captchaBox" aria-hidden="true">———</div>
+        </div>
+      </section>
+      <div class="form-actions">
+        <button type="reset" class="btn ghost">초기화</button>
+        <button type="submit" class="btn primary">신고 제출</button>
+      </div>
+      <p class="disclaimer" role="note">
+        제출 후 영업일 기준 3일 이내에 접수 확인 메일을 드립니다. 민감정보는 기재하지 말아주세요.
+      </p>
+      <p class="disclaimer legal" role="note">
+        피해사례 게시물 내용에 대해 여기몰까는 보증하지 않으며, 게시물의 법적 책임은 피해사례 등록자에게 있습니다.
+      </p>
+    </form>
+  </main>
+  <footer class="site-footer" role="contentinfo">
+    <small>© 2025 Your Organization</small>
+    <p class="disclaimer legal" role="note">
+      피해사례 게시물 내용에 대해 여기몰까는 보증하지 않으며, 게시물의 법적 책임은 피해사례 등록자에게 있습니다.
+    </p>
+  </footer>
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
+    <div class="modal-backdrop" data-close="login"></div>
+    <div class="modal-card" role="document">
+      <div class="modal-header">
+        <h3 id="loginTitle">로그인</h3>
+        <button class="link-btn small" data-close="login" aria-label="닫기">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="loginEmail">이메일</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">비밀번호</label>
+          <input id="loginPassword" type="password" placeholder="비밀번호" />
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="button">로그인</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <div class="sns-area">
+          <div class="divider"><span>SNS</span></div>
+          <div class="sns-list">
+            <button class="btn btn-provider kakao" type="button" aria-label="카카오로 로그인"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#181600" d="M12 4c-4.418 0-8 2.686-8 6 0 2.2 1.6 4.12 4 5.17L7 19l3.09-2.06c.61.1 1.25.16 1.91.16 4.418 0 8-2.686 8-6s-3.582-6-8-6z"/></svg></span></button>
+            <button class="btn btn-provider naver" type="button" aria-label="네이버로 로그인"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#ffffff" d="M6 5h5.2l2.9 4.3V5H18v14h-5.2l-2.9-4.3V19H6z"/></svg></span></button>
+            <button class="btn btn-provider google" type="button" aria-label="구글로 로그인"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#EA4335" d="M12 10.2v3.8h5.4c-.24 1.4-1.63 4.1-5.4 4.1-3.26 0-5.92-2.7-5.92-6.05S8.74 6 12 6c1.86 0 3.12.79 3.84 1.47l2.62-2.52C17.04 3.63 14.74 2.7 12 2.7 6.93 2.7 2.8 6.82 2.8 11.95S6.93 21.2 12 21.2c6.3 0 8.7-4.43 8.7-6.7 0-.45-.05-.74-.11-1.06H12z"/></svg></span></button>
+            <button class="btn btn-provider apple" type="button" aria-label="애플로 로그인"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#ffffff" d="M16.365 12.79c.03 3.2 2.8 4.26 2.83 4.27-.02.06-.44 1.52-1.45 3-0.87 1.27-1.78 2.55-3.2 2.58-1.4.03-1.85-.83-3.45-.83s-2.1.81-3.44.86c-1.39.05-2.45-1.37-3.33-2.63-1.81-2.6-3.2-7.36-1.34-10.57.93-1.62 2.59-2.64 4.41-2.67 1.38-.03 2.68.92 3.45.92.77 0 2.38-1.14 4.02-.97.69.03 2.63.28 3.88 2.14-0.1.06-2.28 1.33-2.28 3.81zM14.2 4.35c.73-.88 1.21-2.1 1.08-3.35-1.05.04-2.32.7-3.07 1.56-.67.77-1.25 2.03-1.1 3.23 1.17.09 2.36-.6 3.09-1.44z"/></svg></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Signup Modal -->
+  <div class="modal" id="signupModal" aria-hidden="true" role="dialog" aria-labelledby="signupTitle">
+    <div class="modal-backdrop" data-close="signup"></div>
+    <div class="modal-card" role="document">
+      <div class="modal-header">
+        <h3 id="signupTitle">회원가입</h3>
+        <button class="link-btn small" data-close="signup" aria-label="닫기">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="signupEmail">이메일</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="signupPassword">비밀번호</label>
+          <input id="signupPassword" type="password" placeholder="비밀번호 (8자 이상)" />
+        </div>
+        <div class="field">
+          <label for="signupPassword2">비밀번호 확인</label>
+          <input id="signupPassword2" type="password" placeholder="비밀번호 확인" />
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="button">가입하기</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <div class="sns-area">
+          <div class="divider"><span>SNS</span></div>
+          <div class="sns-list">
+            <button class="btn btn-provider kakao" type="button" aria-label="카카오로 회원가입"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#181600" d="M12 4c-4.418 0-8 2.686-8 6 0 2.2 1.6 4.12 4 5.17L7 19l3.09-2.06c.61.1 1.25.16 1.91.16 4.418 0 8-2.686 8-6s-3.582-6-8-6z"/></svg></span></button>
+            <button class="btn btn-provider naver" type="button" aria-label="네이버로 회원가입"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#ffffff" d="M6 5h5.2l2.9 4.3V5H18v14h-5.2l-2.9-4.3V19H6z"/></svg></span></button>
+            <button class="btn btn-provider google" type="button" aria-label="구글로 회원가입"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#EA4335" d="M12 10.2v3.8h5.4c-.24 1.4-1.63 4.1-5.4 4.1-3.26 0-5.92-2.7-5.92-6.05S8.74 6 12 6c1.86 0 3.12.79 3.84 1.47l2.62-2.52C17.04 3.63 14.74 2.7 12 2.7 6.93 2.7 2.8 6.82 2.8 11.95S6.93 21.2 12 21.2c6.3 0 8.7-4.43 8.7-6.7 0-.45-.05-.74-.11-1.06H12z"/></svg></span></button>
+            <button class="btn btn-provider apple" type="button" aria-label="애플로 회원가입"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path fill="#ffffff" d="M16.365 12.79c.03 3.2 2.8 4.26 2.83 4.27-.02.06-.44 1.52-1.45 3-0.87 1.27-1.78 2.55-3.2 2.58-1.4.03-1.85-.83-3.45-.83s-2.1.81-3.44.86c-1.39.05-2.45-1.37-3.33-2.63-1.81-2.6-3.2-7.36-1.34-10.57.93-1.62 2.59-2.64 4.41-2.67 1.38-.03 2.68.92 3.45.92.77 0 2.38-1.14 4.02-.97.69.03 2.63.28 3.88 2.14-0.1.06-2.28 1.33-2.28 3.81zM14.2 4.35c.73-.88 1.21-2.1 1.08-3.35-1.05.04-2.32.7-3.07 1.56-.67.77-1.25 2.03-1.1 3.23 1.17.09 2.36-.6 3.09-1.44z"/></svg></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    // Tabs
+    const tabGuest = $('#tab-guest');
+    const tabMember = $('#tab-member');
+    const panelGuest = $('#panel-guest');
+    const panelMember = $('#panel-member');
+    function activate(tab){
+      const isGuest = tab === 'guest';
+      tabGuest.classList.toggle('active', isGuest);
+      tabMember.classList.toggle('active', !isGuest);
+      tabGuest.setAttribute('aria-selected', String(isGuest));
+      tabMember.setAttribute('aria-selected', String(!isGuest));
+      panelGuest.classList.toggle('active', isGuest);
+      panelMember.classList.toggle('active', !isGuest);
+      panelGuest.hidden = !isGuest;
+      panelMember.hidden = isGuest;
+    }
+    tabGuest?.addEventListener('click', ()=>activate('guest'));
+    tabMember?.addEventListener('click', ()=>activate('member'));
+
+    // Kakao login placeholder
+    const kakaoBtn = $('#kakaoLoginBtn');
+    kakaoBtn?.addEventListener('click', ()=>{
+      alert('카카오 로그인 연동은 추후 연결됩니다. (placeholder)');
+      // TODO: window.Kakao.Auth.authorize({ redirectUri: '...' })
+    });
+
+    // Report board state using localStorage
+    const STORAGE_KEY = 'yegimolka_reports_v1';
+    function loadReports(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveReports(map){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+    function normalizeHost(url){
+      try { return new URL(url).host.toLowerCase(); } catch { return (url||'').trim().toLowerCase(); }
+    }
+    function renderBoard(){
+      const board = $('#reportBoard');
+      if(!board) return;
+      const data = loadReports();
+      const entries = Object.entries(data).sort((a,b)=>b[1]-a[1]);
+      if(entries.length===0){ board.innerHTML = '<p class="muted">아직 신고가 없습니다.</p>'; return; }
+      board.innerHTML = entries.map(([host,count])=>
+        `<div class="board-row"><span class="host">${host}</span><span class="count" aria-label="누적 신고수">${count}</span></div>`
+      ).join('');
+    }
+    renderBoard();
+
+    // Hero start report -> reveal form
+    const startBtn = $('#startReportBtn');
+    startBtn?.addEventListener('click', ()=>{
+      const preUrl = /** @type {HTMLInputElement} */(document.getElementById('preTargetUrl'))?.value || '';
+      if(!preUrl.trim()){ alert('신고할 링크를 입력해주세요.'); return; }
+      const form = document.querySelector('form.report-form');
+      form?.removeAttribute('hidden');
+      const target = /** @type {HTMLInputElement} */(document.getElementById('targetUrl'));
+      if(target){ target.value = preUrl; }
+      document.getElementById('title')?.focus();
+      window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+    });
+
+    // Captcha
+    const captchaBox = $('#captchaBox');
+    let currentCaptcha = '';
+    function randomCaptcha(){
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for(let i=0;i<6;i++){ out += chars[Math.floor(Math.random()*chars.length)]; }
+      return out.slice(0,3)+'-'+out.slice(3);
+    }
+    function refreshCaptcha(){
+      currentCaptcha = randomCaptcha();
+      if(captchaBox){ captchaBox.textContent = currentCaptcha; }
+    }
+    refreshCaptcha();
+
+    // Form submit -> validate captcha then increment report count per site host
+    const form = document.querySelector('form.report-form');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const typed = /** @type {HTMLInputElement} */(document.getElementById('captcha'))?.value?.trim().toUpperCase();
+      if(!typed || typed !== currentCaptcha){
+        alert('보안문자가 올바르지 않습니다.');
+        refreshCaptcha();
+        return;
+      }
+      const url = /** @type {HTMLInputElement} */(document.getElementById('targetUrl'))?.value;
+      const host = normalizeHost(url);
+      if(!host){ alert('대상 URL을 올바르게 입력해주세요.'); return; }
+      const map = loadReports();
+      map[host] = (map[host]||0)+1;
+      saveReports(map);
+      renderBoard();
+      alert('신고가 접수되었습니다. (데모)');
+      form.reset();
+      refreshCaptcha();
+    });
+
+    // Header auth modals
+    function openModal(id){ const m = document.getElementById(id); m?.classList.add('open'); m?.setAttribute('aria-hidden','false'); }
+    function closeModal(id){ const m = document.getElementById(id); m?.classList.remove('open'); m?.setAttribute('aria-hidden','true'); }
+    document.getElementById('openLogin')?.addEventListener('click', ()=>openModal('loginModal'));
+    document.getElementById('openSignup')?.addEventListener('click', ()=>openModal('signupModal'));
+    $$('[data-close="login"]').forEach(el=>el.addEventListener('click', ()=>closeModal('loginModal')));
+    $$('[data-close="signup"]').forEach(el=>el.addEventListener('click', ()=>closeModal('signupModal')));
+  })();
+  </script>
+</body>
+</html>
